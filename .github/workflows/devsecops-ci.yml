@@ -1,0 +1,37 @@
+name: DevSecOps Reusable Security Gate
+
+on:
+  workflow_call:
+    inputs:
+      scan_path:
+        required: false
+        type: string
+        default: "."
+
+jobs:
+  secret-and-iac-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: GitLeaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Trivy Misconfiguration & Vulnerability Scan
+        uses: aquasecurity/trivy-action@0.20.0
+        with:
+          scan-type: "config"
+          scan-ref: ${{ inputs.scan_path }}
+          exit-code: "1"
+          severity: "HIGH,CRITICAL"
+
+      - name: Checkov Policy-as-Code Scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: ${{ inputs.scan_path }}
+          soft_fail: false

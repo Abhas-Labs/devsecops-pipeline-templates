@@ -1,0 +1,11 @@
+title = "DevSecOps Secret Scanning Policy"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore example placeholder files"
+paths = [
+  '''terraform\.tfvars\.example$''',
+  '''\.md$'''
+]

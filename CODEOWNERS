@@ -1,0 +1,4 @@
+# Enforce senior peer review on production IaC and CI/CD pipelines
+* @Abhas-Labs
+/.github/workflows/ @Abhas-Labs
+/azure-pipelines/ @Abhas-Labs
